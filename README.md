@@ -1,8 +1,8 @@
-# Battlecode 2026
+# Battlecode 2026 - lollol
 
 Our bots for MIT's Battlecode 2026, Uneasy Alliances. Teams write code to control rats, gather cheese, protect their rat kings, and deal with enemy rats and roaming cats.
 
-We were the top seeded US high school team.
+We were the top seeded US high school team, "lollol".
 
 ## Rundown
 
