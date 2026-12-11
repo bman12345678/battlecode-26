@@ -1,53 +1,38 @@
-# Battlecode 2026 Scaffold - Java
+# Battlecode 2026
 
-This is the Battlecode 2026 Java scaffold, containing an `examplefuncsplayer`. Read https://play.battlecode.org/bc26/quick_start !
+Our bots for MIT's Battlecode 2026, Uneasy Alliances. Teams write code to control rats, gather cheese, protect their rat kings, and deal with enemy rats and roaming cats.
 
+We were the top seeded US high school team.
 
-### Project Structure
+## What's here
 
-- `README.md`
-    This file.
-- `build.gradle`
-    The Gradle build file used to build and run players.
-- `src/`
-    Player source code.
-- `test/`
-    Player test code.
-- `client/`
-    Contains the client. The proper executable can be found in this folder (don't move this!)
-- `build/`
-    Contains compiled player code and other artifacts of the build process. Can be safely ignored.
-- `matches/`
-    The output folder for match files.
-- `maps/`
-    The default folder for custom maps.
-- `gradlew`, `gradlew.bat`
-    The Unix (OS X/Linux) and Windows versions, respectively, of the Gradle wrapper. These are nifty scripts that you can execute in a terminal to run the Gradle build tasks of this project. If you aren't planning to do command line development, these can be safely ignored.
-- `gradle/`
-    Contains files used by the Gradle wrapper scripts. Can be safely ignored.
+- [java/src/goonv23](java/src/goonv23/) - our latest bot in this repo.
+- [archive/bots](archive/bots/) - all the earlier bots, including `winningbot`.
+- [java](java/) - the main Java project and example bot.
+- [crossplay](crossplay/) - the original Java/Python crossplay scaffold, kept together with its docs and tests.
 
-### How to get started
+Both branch histories are merged here. All existing code is preserved; the folders have just moved. The crossplay scaffold uses older APIs and isn't a ready-to-run 2026 setup.
 
-You are free to directly edit `examplefuncsplayer`.
-However, we recommend you make a new bot by copying `examplefuncsplayer` to a new package under the `src` folder.
+## Last strategy
 
-### Useful Commands
+From the `goonv23` code: rats spread out to collect cheese and bring it back to kings. Kings share their locations and spawn more rats, while the team expands near cheese mines when it can afford to. Combat uses traps, grabbing and throwing rats, and movement around nearby enemies. There is also logic to avoid cats and create extra kings late in the game.
 
-- `./gradlew build`
-    Compiles your player
-- `./gradlew run`
-    Runs a game with the settings in gradle.properties
-- `./gradlew update`
-    Update configurations for the latest version -- run this often
-- `./gradlew zipForSubmit`
-    Create a submittable zip file
-- `./gradlew tasks`
-    See what else you can do!
+## Running
 
+Use JDK 21. From `java/`, run:
 
-### Configuration 
+```powershell
+.\gradlew.bat build
+.\gradlew.bat run -PteamA=goonv23 -PteamB=examplefuncsplayer
+```
 
-Look at `gradle.properties` for project-wide configuration.
+On macOS/Linux, use `./gradlew` instead. See [the Java scaffold notes](java/README.md) for more commands and [the folder guide](docs/layout.md) for older versions.
 
-If you are having any problems with the default client, please report to teh devs and
-feel free to set the `compatibilityClient` configuration to `true` to download a different version of the client.
+## Links
+
+- [2026 competition](https://play.battlecode.org/)
+- [Game overview](https://battlecode.org/past.html)
+- [Game rules (1.2.6)](https://releases.battlecode.org/specs/battlecode26/1.2.6/specs.pdf)
+- [Java API (1.2.6)](https://releases.battlecode.org/javadoc/battlecode26/1.2.6/index.html)
+
+The main scaffold still pins engine version 1.0.5; the links above are for 1.2.6.
